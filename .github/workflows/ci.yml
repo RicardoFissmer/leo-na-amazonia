@@ -47,9 +47,9 @@ jobs:
           fi
 
       - name: Rodar os testes automatizados (tests/)
-        # tests/test_regras.gd sai com código 1 se uma regra do jogo quebrar (ex.: bônus de gabarito, issue #6)
+        # tests/test_regras.gd sai com código 1 se uma regra do jogo quebrar (ex.: bônus de gabarito, issue #6).
+        # O container usa sh (sem pipefail), por isso o resultado é conferido pela mensagem de sucesso no log.
         run: |
-          set -o pipefail
           godot --headless --script res://tests/test_regras.gd 2>&1 | tee testes.log
           grep -q "Todos os testes passaram." testes.log || { echo "::error::Os testes não confirmaram sucesso. Veja o log acima."; exit 1; }
 
