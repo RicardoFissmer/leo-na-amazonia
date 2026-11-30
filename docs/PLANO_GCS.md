@@ -78,6 +78,7 @@ revisão do Bryan já é garantida pela regra de 1 aprovação.
 | IC-19 | Capa do jogo | Asset binário | `capa/` | Ricardo |
 | IC-20 | Projeto do vídeo de apresentação (roteiro, Remotion, trilha) | Código + mídia | `video/` | Ricardo |
 | IC-21 | Configurações do repositório no GitHub (ruleset `proteger-main`, environments `staging`/`production`/`github-pages`, Pages, colaborador) | Configuração externa (fora de arquivos) | GitHub → *Settings* (documentadas no IC-16) | Ricardo |
+| IC-22 | Testes automatizados das regras do jogo (rodam no CI, job `validar-godot`) | Código de teste GDScript | `tests/*.gd` (+ `*.gd.uid`) | Ricardo |
 
 **Não são ICs (não versionados):** `.godot/` (cache), `build/` (builds exportados), `video/node_modules/`,
 `video/gravacoes/` e `video/out/` (arquivos gerados). Estão no `.gitignore`.

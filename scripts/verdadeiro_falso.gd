@@ -5,6 +5,7 @@ extends CanvasLayer
 signal concluido(acertos: int)
 
 const PONTOS := 20  # pontos por resposta certa
+const BONUS_GABARITO := 30  # extra para quem acerta todas as perguntas da fase (issue #6)
 const COR_V := Color("2f9e44")
 const COR_F := Color("c92a2a")
 const COR_SLOT := Color(0.05, 0.2, 0.12)
@@ -207,13 +208,25 @@ func _resultado() -> void:
 		frase = "Você é especialista em Amazônia!"
 	elif acertos > 0:
 		frase = "Muito bom!"
-	texto.text = "Você acertou %d de %d!\n%s\n+%d pontos" % [acertos, total, frase, acertos * PONTOS]
+	texto.text = "Você acertou %d de %d!\n%s\n+%d pontos" % [acertos, total, frase,
+		pontos_do_desafio(acertos, total)]
+	if acertos == total and total > 0:
+		texto.text += " (bônus de gabarito!)"
 	rodape.visible = true
 	rodape.text = rodape_final
 	get_viewport().gui_release_focus()
 	if audio:
 		audio.tocar("vitoria" if acertos == total else "comecar")
 	concluido.emit(acertos)
+
+
+## Pontos que o desafio dá: PONTOS por acerto e, se acertou todas, mais o BONUS_GABARITO.
+## Fica separada da tela para o placar (main.gd) e o teste (tests/test_regras.gd) usarem a mesma regra.
+static func pontos_do_desafio(acertos: int, total: int) -> int:
+	var pontos := acertos * PONTOS
+	if total > 0 and acertos == total:
+		pontos += BONUS_GABARITO
+	return pontos
 
 
 ## Chama `funcao` depois de `seg` segundos, se a tela não tiver sido fechada/reaberta.
