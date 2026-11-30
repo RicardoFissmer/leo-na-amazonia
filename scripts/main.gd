@@ -742,7 +742,7 @@ func _abrir_desafio() -> void:
 
 
 func _ao_responder(acertos: int) -> void:
-	pontos += acertos * VerdadeiroFalso.PONTOS
+	pontos += VerdadeiroFalso.pontos_do_desafio(acertos, vf.perguntas.size())
 	respondendo = false
 	desafio_feito = true
 	fim_de_fase = true
